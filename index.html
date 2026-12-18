@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Патрик Джейн — человек без правил</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+
+<!-- ===== ВСТУПИТЕЛЬНАЯ ЗАСТАВКА ===== -->
+<div class="intro" id="intro">
+    <video class="intro__video" id="introVideo" autoplay muted playsinline preload="auto">
+        <source src="assets/intro.mp4" type="video/mp4">
+    </video>
+    <div class="intro__brand">
+        <div class="intro__monogram"><span>P</span><span>J</span></div>
+        <div class="intro__name">ПАТРИК ДЖЕЙН</div>
+    </div>
+    <button class="intro__skip" id="skipIntro" type="button">ПРОПУСТИТЬ →</button>
+    <div class="intro__progress"><span></span></div>
+</div>
+
+<!-- ===== ПАСХАЛКА КРАСНЫЙ ДЖОН ===== -->
+<div class="rj-easteregg" id="rjEasteregg" aria-hidden="true">
+    <div class="rj-easteregg__mark">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M 22 38 Q 32 28 42 38" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M 58 38 Q 68 28 78 38" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M 22 58 Q 50 92 78 58" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+    </div>
+    <p class="rj-easteregg__text">I'll find you.</p>
+</div>
+
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<div class="orbs" aria-hidden="true">
+    <div class="orb orb--gold"></div>
+    <div class="orb orb--wine"></div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+    <div class="container header__inner">
+        <a href="#home" class="logo" aria-label="На главную">
+            <span class="logo__mark">PJ</span>
+            <span class="logo__text">ПАТРИК <span>ДЖЕЙН</span></span>
+        </a>
+        <nav class="nav" id="nav">
+            <a href="#home" class="nav__link active">Главная</a>
+            <a href="#bio" class="nav__link">Биография</a>
+            <a href="#personality" class="nav__link">Личность</a>
+            <a href="#skills" class="nav__link">Навыки</a>
+            <a href="#gallery" class="nav__link">Галерея</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <div class="container hero__grid">
+        <div class="hero__portrait reveal" data-parallax="0.05">
+            <span class="hero__corner hero__corner--tl"></span>
+            <span class="hero__corner hero__corner--tr"></span>
+            <span class="hero__corner hero__corner--bl"></span>
+            <span class="hero__corner hero__corner--br"></span>
+            <img src="assets/portrait.jpg"
+                 alt="Патрик Джейн — Саймон Бейкер в роли персонажа сериала «Менталист»"
+                 onerror="this.classList.add('is-missing')">
+            <div class="hero__plaque">
+                <span class="hero__plaque-name">Simon Baker</span>
+                <span class="hero__plaque-role">Patrick Jane</span>
+            </div>
+        </div>
+
+        <div class="hero__content">
+            <span class="eyebrow">The Mentalist · 2008–2015</span>
+            <h1 class="hero__title">
+                Патрик Джейн
+                <span>человек без правил</span>
+            </h1>
+            <p class="hero__text">
+                Бывший «медиум», который предпочитает психологию оружию,
+                а чашку чая — протоколам. Он замечает то, что скрыто
+                за словами, и ведёт собственное расследование,
+                не оглядываясь на правила.
+            </p>
+            <div class="hero__actions">
+                <a href="#bio" class="btn">Узнать больше</a>
+                <a href="#gallery" class="btn btn--ghost">Галерея</a>
+            </div>
+            <div class="hero__stats">
+                <div class="stat"><strong data-count="7">0</strong><span>сезонов</span></div>
+                <div class="stat"><strong data-count="151">0</strong><span>эпизодов</span></div>
+                <div class="stat"><strong data-count="99">0</strong><span>% наблюдательности</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+            <span>НАБЛЮДАТЕЛЬНОСТЬ</span><i>◆</i>
+            <span>ПСИХОЛОГИЯ</span><i>◆</i>
+            <span>ЧАЙ</span><i>◆</i>
+            <span>КОСТЮМ С ЖИЛЕТОМ</span><i>◆</i>
+            <span>СТАРЫЙ CITROËN</span><i>◆</i>
+            <span>КРАСНЫЙ ДЖОН</span><i>◆</i>
+            <span>НАБЛЮДАТЕЛЬНОСТЬ</span><i>◆</i>
+            <span>ПСИХОЛОГИЯ</span><i>◆</i>
+            <span>ЧАЙ</span><i>◆</i>
+            <span>КОСТЮМ С ЖИЛЕТОМ</span><i>◆</i>
+            <span>СТАРЫЙ CITROËN</span><i>◆</i>
+            <span>КРАСНЫЙ ДЖОН</span><i>◆</i>
+        </div>
+    </div>
+</section>
+
+<!-- ===== БИОГРАФИЯ ===== -->
+<section class="section" id="bio">
+    <div class="container">
+        <div class="section__head reveal" data-num="01">
+            <span class="eyebrow">01 / Биография</span>
+            <h2 class="section__title">Краткая история и <span>ключевые события</span></h2>
+        </div>
+
+        <div class="panel panel--wide reveal">
+            <p class="bio__lead">
+                <span class="dropcap">П</span>атрик Джейн вырос в семье артистов
+                бродячей ярмарки и с детства привык читать людей быстрее,
+                чем они успевают представиться. Он выступал как «медиум»,
+                пока личная трагедия не изменила его жизнь навсегда.
+            </p>
+
+            <ol class="timeline" data-timeline>
+                <li class="timeline__item reveal">
+                    <span class="timeline__dot"></span>
+                    <div class="timeline__body">
+                        <span class="timeline__year">Детство</span>
+                        <h3>Семья артистов ярмарки</h3>
+                        <p>Родился в семье странствующих артистов, где
+                           представление было способом выжить,
+                           а наблюдательность — привычкой.</p>
+                    </div>
+                </li>
+                <li class="timeline__item reveal">
+                    <span class="timeline__dot"></span>
+                    <div class="timeline__body">
+                        <span class="timeline__year">Прошлое</span>
+                        <h3>«Медиум» и шоумен</h3>
+                        <p>Выступал перед публикой как ясновидящий, используя
+                           психологию, внимание к деталям и умение убеждать.</p>
+                    </div>
+                </li>
+                <li class="timeline__item timeline__item--rj reveal">
+                    <span class="timeline__dot"></span>
+                    <svg class="rj-mark" viewBox="0 0 100 100" aria-hidden="true">
+                        <path d="M 22 38 Q 32 28 42 38" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M 58 38 Q 68 28 78 38" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M 22 58 Q 50 92 78 58" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </svg>
+                    <div class="timeline__body">
+                        <span class="timeline__year">Трагедия</span>
+                        <h3>Красный Джон</h3>
+                        <p>Его жену и дочь убил преступник по прозвищу
+                           Красный Джон. С этого момента поиск убийцы
+                           становится целью жизни.</p>
+                    </div>
+                </li>
+                <li class="timeline__item reveal">
+                    <span class="timeline__dot"></span>
+                    <div class="timeline__body">
+                        <span class="timeline__year">Работа</span>
+                        <h3>Консультант CBI и FBI</h3>
+                        <p>Сотрудничает с Калифорнийским бюро расследований,
+                           а позже — с ФБР, не имея значка, но помогая
+                           раскрывать самые сложные дела.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ===== ЛИЧНОСТЬ / КАРЬЕРА ===== -->
+<section class="section section--tight" id="personality">
+    <div class="annotation annotation--personality" aria-hidden="true">
+        Он знает, что ты это читаешь.<br><em>— P.J.</em>
+    </div>
+
+    <div class="container grid-2">
+        <article class="panel card reveal">
+            <div class="card__num">02</div>
+            <span class="eyebrow">Личность</span>
+            <h2 class="card__title">Характер и <span>психологический портрет</span></h2>
+            <p>
+                Наблюдательный, ироничный, закрытый. Джейн прячет боль
+                за улыбкой и шуткой, легко располагает к себе людей,
+                но по-настоящему близко подпускает немногих. Он не терпит
+                давления и почти всегда действует по собственному сценарию.
+            </p>
+        </article>
+        <article class="panel card reveal">
+            <div class="card__num">03</div>
+            <span class="eyebrow">Карьера</span>
+            <h2 class="card__title">Прошлое и работа <span>консультантом</span></h2>
+            <p>
+                В прошлом — популярный «медиум» и шоумен. После трагедии
+                становится консультантом CBI, а затем и FBI: помогает
+                раскрывать дела, не имея ни значка, ни оружия. Его методы
+                вызывают споры, но результат говорит сам за себя.
+            </p>
+        </article>
+    </div>
+</section>
+
+<!-- ===== ЦЕЛИ / НАВЫКИ ===== -->
+<section class="section section--tight" id="skills">
+    <div class="container grid-2">
+        <article class="panel card reveal">
+            <div class="card__num">04</div>
+            <span class="eyebrow">Мотивация</span>
+            <h2 class="card__title">Цели и <span>мотивация</span></h2>
+            <ul class="list">
+                <li><span class="list__num">01</span> Найти и остановить Красного Джона.</li>
+                <li><span class="list__num">02</span> Доказать, что психология сильнее оружия.</li>
+                <li><span class="list__num">03</span> Оставаться свободным и не подчиняться правилам.</li>
+            </ul>
+        </article>
+
+        <article class="panel card reveal" id="skillsPanel">
+            <div class="card__num">05</div>
+            <span class="eyebrow">Навыки</span>
+            <h2 class="card__title">Навыки и <span>способности</span></h2>
+            <div class="skill">
+                <div class="skill__head">
+                    <span>Наблюдательность</span>
+                    <span class="skill__val"><span data-count="99">0</span>%</span>
+                </div>
+                <div class="skill__track"><div class="skill__fill" data-width="99%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill__head">
+                    <span>Психология</span>
+                    <span class="skill__val"><span data-count="95">0</span>%</span>
+                </div>
+                <div class="skill__track"><div class="skill__fill" data-width="95%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill__head">
+                    <span>Убеждение</span>
+                    <span class="skill__val"><span data-count="97">0</span>%</span>
+                </div>
+                <div class="skill__track"><div class="skill__fill" data-width="97%"></div></div>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- ===== ИНТЕРЕСЫ / ЦИТАТЫ ===== -->
+<section class="section section--tight">
+    <div class="container grid-2">
+        <article class="panel card reveal">
+            <div class="card__num">06</div>
+            <span class="eyebrow">Увлечения</span>
+            <h2 class="card__title">Интересы и <span>увлечения</span></h2>
+            <ul class="list">
+                <li><span class="list__num">01</span> Чай и спокойные ритуалы.</li>
+                <li><span class="list__num">02</span> Костюм с жилетом — фирменный стиль.</li>
+                <li><span class="list__num">03</span> Старый Citroën и неспешные поездки.</li>
+                <li><span class="list__num">04</span> Дремать на диване между делами.</li>
+            </ul>
+        </article>
+
+        <article class="panel card card--quote reveal">
+            <div class="card__num">07</div>
+            <span class="eyebrow">Цитаты</span>
+            <h2 class="card__title">Цитаты <span>персонажа</span></h2>
+
+            <div class="annotation annotation--quotes" aria-hidden="true">
+                вот здесь он особенно хорош ↴
+            </div>
+
+            <div class="quotes">
+                <blockquote class="quote">
+                    <p>«Когда игра закончится, король и пешка окажутся в одной коробке»</p>
+                    <cite>— Патрик Джейн</cite>
+                </blockquote>
+                <blockquote class="quote">
+                    <p>«Если ничего не менять, ничего и не изменится»</p>
+                    <cite>— Патрик Джейн</cite>
+                </blockquote>
+            </div>
+        </article>
+    </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ===== ГАЛЕРЕЯ ===== -->
+<section class="section" id="gallery">
+    <div class="annotation annotation--gallery" aria-hidden="true">
+        узнаёшь? →<br><em>это было в 3 сезоне</em>
+    </div>
+
+    <div class="container">
+        <div class="section__head reveal" data-num="08">
+            <span class="eyebrow">08 / Галерея</span>
+            <h2 class="section__title">Моменты <span>истории</span></h2>
+        </div>
+
+        <div class="gallery">
+            <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 1">
+                <img src="assets/gallery-1.jpg" alt="Кадр из сериала «Менталист» — Патрик Джейн" loading="lazy" onerror="this.classList.add('is-missing')">
+                <span class="gallery__info"><em>01</em><b>Патрик Джейн</b></span>
+            </button>
+            <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 2">
+                <img src="assets/gallery-2.jpg" alt="Саймон Бейкер в роли Патрика Джейна" loading="lazy" onerror="this.classList.add('is-missing')">
+                <span class="gallery__info"><em>02</em><b>Саймон Бейкер</b></span>
+            </button>
+            <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 3">
+                <img src="assets/gallery-3.jpg" alt="Патрик Джейн на месте расследования" loading="lazy" onerror="this.classList.add('is-missing')">
+                <span class="gallery__info"><em>03</em><b>На месте</b></span>
+            </button>
+            <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 4">
+                <img src="assets/gallery-4.jpg" alt="Команда CBI и Патрик Джейн" loading="lazy" onerror="this.classList.add('is-missing')">
+                <span class="gallery__info"><em>04</em><b>Команда CBI</b></span>
+            </button>
+            <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 5">
+                <img src="assets/gallery-5.jpg" alt="Патрик Джейн с чашкой чая" loading="lazy" onerror="this.classList.add('is-missing')">
+                <span class="gallery__info"><em>05</em><b>Чашка чая</b></span>
+            </button>
+            <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 6">
+                <img src="assets/gallery-6.jpg" alt="Финальные кадры сериала «Менталист»" loading="lazy" onerror="this.classList.add('is-missing')">
+                <span class="gallery__info"><em>06</em><b>Финал</b></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ФОРМА ===== -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="section__head reveal" data-num="09">
+            <span class="eyebrow">09 / Обратная связь</span>
+            <h2 class="section__title">Поделись <span>мнением</span></h2>
+        </div>
+
+        <form class="form panel reveal" id="contactForm" novalidate>
+            <div class="form__row">
+                <label class="form__field">
+                    <span class="form__label">Имя</span>
+                    <input type="text" name="name" id="name" placeholder="Ваше имя" autocomplete="name">
+                    <small class="form__error" data-error-for="name"></small>
+                </label>
+                <label class="form__field">
+                    <span class="form__label">Email</span>
+                    <input type="email" name="email" id="email" placeholder="you@example.com" autocomplete="email">
+                    <small class="form__error" data-error-for="email"></small>
+                </label>
+            </div>
+            <label class="form__field">
+                <span class="form__label">Сообщение</span>
+                <textarea name="message" id="message" rows="4" placeholder="Ваше сообщение..."></textarea>
+                <small class="form__error" data-error-for="message"></small>
+            </label>
+            <button class="btn" type="submit" id="submitBtn">Отправить сообщение</button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="signature-wrap reveal">
+            <svg class="signature" viewBox="0 0 500 150" role="img" aria-label="Подпись: Patrick Jane">
+                <path class="signature__path"
+                      d="M 40 110 Q 45 50 70 70 Q 90 90 80 110 Q 70 130 100 90 Q 130 40 145 80 Q 155 110 175 90 Q 195 70 200 95 Q 205 120 225 95 Q 245 70 260 95 Q 275 120 295 90 Q 315 60 325 95 Q 330 115 350 85 Q 365 55 380 85 Q 395 115 415 85 Q 435 55 450 85 Q 460 110 470 100"/>
+            </svg>
+            <span class="signature__caption">— P.J., CBI · консультант</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ШТАМП CASE CLOSED ===== -->
+<div class="stamp-wrap reveal">
+    <div class="stamp">
+        <div class="stamp__inner">
+            <span class="stamp__top">CBI · CONFIDENTIAL</span>
+            <span class="stamp__label">CASE CLOSED</span>
+            <span class="stamp__date">14 · XII · 2026</span>
+        </div>
+    </div>
+</div>
+</main>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container footer__inner">
+        <div class="footer__brand">
+            <span class="logo__mark">PJ</span>
+            <span>ПАТРИК ДЖЕЙН — THE MENTALIST</span>
+        </div>
+        <span class="footer__copy">Фан-сайт · Учебный проект · 2026</span>
+    </div>
+
+    <div class="container footer__sources">
+        <span class="footer__sources-label">Источники:</span>
+        <a href="https://mentalist.fandom.com/wiki/Patrick_Jane" target="_blank" rel="noopener noreferrer">The Mentalist Wiki — Patrick Jane</a>
+        <span class="footer__sep">·</span>
+        <a href="https://www.imdb.com/title/tt1196946/" target="_blank" rel="noopener noreferrer">IMDb — The Mentalist</a>
+        <span class="footer__sep">·</span>
+        <a href="https://www.cbs.com/shows/the_mentalist/" target="_blank" rel="noopener noreferrer">CBS — The Mentalist</a>
+    </div>
+</footer>
+
+<!-- ===== МОДАЛКА ГАЛЕРЕИ ===== -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="modal__nav modal__nav--prev" id="modalPrev" aria-label="Предыдущее">←</button>
+    <button class="modal__nav modal__nav--next" id="modalNext" aria-label="Следующее">→</button>
+    <button class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
+    <img class="modal__img" id="modalImg" src="" alt="">
+    <span class="modal__counter" id="modalCounter"></span>
+</div>
+
+<!-- ===== НАВЕРХ ===== -->
+<button class="to-top" id="toTop" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+</button>
+
+<script src="scripts/script.js"></script>
+</body>
+</html>
