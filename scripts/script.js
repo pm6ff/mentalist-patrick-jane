@@ -135,6 +135,8 @@ if (burger && nav) {
         burger.setAttribute('aria-expanded', 'false');
         burger.setAttribute('aria-label', 'Открыть меню');
         document.body.classList.remove('nav-locked');
+        nav.style.transform = '';
+        nav.style.opacity = '';
     };
 
     const toggleNav = () => {
