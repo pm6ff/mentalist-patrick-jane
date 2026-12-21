@@ -110,53 +110,6 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* ===== БУРГЕР-МЕНЮ ===== */
-const burger = document.getElementById('burger');
-const nav = document.getElementById('nav');
-
-if (burger && nav) {
-    const backdrop = document.createElement('div');
-    backdrop.className = 'nav-backdrop';
-    document.body.appendChild(backdrop);
-
-    const openNav = () => {
-        burger.classList.add('is-open');
-        nav.classList.add('is-open');
-        backdrop.classList.add('is-open');
-        burger.setAttribute('aria-expanded', 'true');
-        burger.setAttribute('aria-label', 'Закрыть меню');
-        document.body.classList.add('nav-locked');
-    };
-
-    const closeNav = () => {
-        burger.classList.remove('is-open');
-        nav.classList.remove('is-open');
-        backdrop.classList.remove('is-open');
-        burger.setAttribute('aria-expanded', 'false');
-        burger.setAttribute('aria-label', 'Открыть меню');
-        document.body.classList.remove('nav-locked');
-    };
-
-    const toggleNav = () => {
-        nav.classList.contains('is-open') ? closeNav() : openNav();
-    };
-
-    burger.addEventListener('click', toggleNav);
-    backdrop.addEventListener('click', closeNav);
-
-    nav.querySelectorAll('.nav__link').forEach(link => {
-        link.addEventListener('click', closeNav);
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav.classList.contains('is-open')) closeNav();
-    });
-
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 768 && nav.classList.contains('is-open')) closeNav();
-    });
-}
-
 /* ===== ПАРАЛЛАКС ===== */
 const parallaxEls = document.querySelectorAll('[data-parallax]');
 if (parallaxEls.length
@@ -169,6 +122,24 @@ if (parallaxEls.length
             el.style.transform = `translateY(${y * speed}px)`;
         });
     }, { passive: true });
+}
+
+/* ===== BURGER ===== */
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+if (burger && nav) {
+    burger.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        burger.classList.toggle('open', isOpen);
+        burger.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('.nav__link').forEach(link => {
+        link.addEventListener('click', () => {
+            nav.classList.remove('open');
+            burger.classList.remove('open');
+            burger.setAttribute('aria-expanded', 'false');
+        });
+    });
 }
 
 /* ===== REVEAL ===== */
@@ -356,11 +327,229 @@ if (toTop) {
     });
 }
 
+/* ===== МИНИ-ИГРА «ПРАВДА ИЛИ ЛОЖЬ» ===== */
+const gameBtn = document.getElementById('gameBtn');
+const gameModal = document.getElementById('gameModal');
+const gameClose = document.getElementById('gameClose');
+
+const tfStage = document.getElementById('tfStage');
+const tfFinal = document.getElementById('tfFinal');
+const tfStatement = document.getElementById('tfStatement');
+const tfCounter = document.getElementById('tfCounter');
+const tfProgressBar = document.getElementById('tfProgressBar');
+const tfFeedback = document.getElementById('tfFeedback');
+const tfFinalScore = document.getElementById('tfFinalScore');
+const tfFinalVerdict = document.getElementById('tfFinalVerdict');
+const tfRestart = document.getElementById('tfRestart');
+const tfButtons = document.querySelectorAll('.tf-btn');
+
+const FACTS = [
+    {
+        text: 'Патрик Джейн вырос в семье артистов бродячей ярмарки.',
+        answer: true,
+        explanation: 'Да. С детства он привык читать людей — это и стало его главным инструментом.'
+    },
+    {
+        text: 'Джейн носит значок и оружие агента CBI.',
+        answer: false,
+        explanation: 'Нет. Он консультант — без значка и без оружия. Убеждает словом.'
+    },
+    {
+        text: 'Жену и дочь Джейна убил преступник по прозвищу Красный Джон.',
+        answer: true,
+        explanation: 'Да. Это трагедия, которая определила всю его дальнейшую жизнь.'
+    },
+    {
+        text: 'Джейн любит кофе больше, чем чай.',
+        answer: false,
+        explanation: 'Нет. Его фирменный напиток — чай. И спокойные ритуалы вокруг него.'
+    },
+    {
+        text: 'Джейн водит старый Citroën.',
+        answer: true,
+        explanation: 'Да. Машина — такая же часть его образа, как костюм с жилетом.'
+    },
+    {
+        text: 'До CBI Патрик Джейн работал полицейским.',
+        answer: false,
+        explanation: 'Нет. До этого он был «медиумом» и шоуменом, а не полицейским.'
+    },
+    {
+        text: 'Между делами Джейн любит дремать на диване.',
+        answer: true,
+        explanation: 'Да. Диван в офисе CBI — его маленькая крепость.'
+    },
+    {
+        text: 'Персонажа играет актёр Саймон Бейкер.',
+        answer: true,
+        explanation: 'Да. Именно он создал образ Джейна в сериале «Менталист».'
+    },
+    {
+        text: 'Джейн никогда не улыбается.',
+        answer: false,
+        explanation: 'Нет. Улыбка — одна из его главных масок.'
+    },
+    {
+        text: 'Главная цель Джейна — найти Красного Джона.',
+        answer: true,
+        explanation: 'Да. Ради этого он и работает с бюро.'
+    }
+];
+
+const TOTAL = 5;
+
+let tfDeck = [];
+let tfIndex = 0;
+let tfScore = 0;
+let tfLocked = false;
+
+function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function startGame() {
+    if (!tfStage || !tfFinal) return;
+    tfDeck = shuffle(FACTS).slice(0, TOTAL);
+    tfIndex = 0;
+    tfScore = 0;
+    tfLocked = false;
+
+    tfStage.style.display = '';
+    tfFinal.style.display = 'none';
+    renderQuestion();
+}
+
+function renderQuestion() {
+    if (!tfStatement) return;
+    const q = tfDeck[tfIndex];
+    if (!q) return;
+
+    tfStatement.textContent = q.text;
+    tfStatement.style.animation = 'none';
+    void tfStatement.offsetWidth;
+    tfStatement.style.animation = '';
+
+    if (tfCounter) tfCounter.textContent = `Вопрос ${tfIndex + 1} / ${TOTAL}`;
+    if (tfProgressBar) tfProgressBar.style.width = `${(tfIndex / TOTAL) * 100}%`;
+    if (tfFeedback) {
+        tfFeedback.className = 'tf-feedback';
+        tfFeedback.textContent = '';
+    }
+
+    tfButtons.forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove('is-correct', 'is-wrong');
+    });
+    tfLocked = false;
+}
+
+function handleAnswer(choice) {
+    if (tfLocked) return;
+    tfLocked = true;
+
+    const q = tfDeck[tfIndex];
+    const correct = (choice === q.answer);
+    if (correct) tfScore++;
+
+    tfButtons.forEach(btn => {
+        btn.disabled = true;
+        const val = btn.dataset.answer === 'true';
+        if (val === q.answer) btn.classList.add('is-correct');
+        if (val === choice && !correct) btn.classList.add('is-wrong');
+    });
+
+    if (tfFeedback) {
+        tfFeedback.textContent = (correct ? '✓ Верно. ' : '✕ Неверно. ') + q.explanation;
+        tfFeedback.className = 'tf-feedback show ' + (correct ? 'ok' : 'no');
+    }
+
+    if (tfProgressBar) {
+        tfProgressBar.style.width = `${((tfIndex + 1) / TOTAL) * 100}%`;
+    }
+
+    setTimeout(() => {
+        tfIndex++;
+        if (tfIndex >= TOTAL) {
+            showFinal();
+        } else {
+            renderQuestion();
+        }
+    }, correct ? 1200 : 1800);
+}
+
+function showFinal() {
+    if (!tfStage || !tfFinal) return;
+    tfStage.style.display = 'none';
+    tfFinal.style.display = '';
+
+    if (tfFinalScore) tfFinalScore.textContent = `${tfScore} / ${TOTAL}`;
+    if (tfFinalVerdict) {
+        let verdict = '';
+        if (tfScore === TOTAL) {
+            verdict = 'Идеально. Джейн впечатлён — а его впечатлить непросто.';
+        } else if (tfScore >= 4) {
+            verdict = 'Почти безошибочно. Ещё немного наблюдательности — и вы готовы работать с CBI.';
+        } else if (tfScore >= 2) {
+            verdict = 'Крепкая середина. Не всё так просто, как кажется, правда?';
+        } else {
+            verdict = 'Похоже, вы верите всему, что говорят. Джейн бы этим воспользовался.';
+        }
+        tfFinalVerdict.textContent = verdict;
+    }
+}
+
+function openGame() {
+    if (!gameModal) return;
+    startGame();
+    gameModal.classList.add('active');
+    gameModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (gameBtn) gameBtn.classList.remove('visible');
+}
+
+function closeGame() {
+    if (!gameModal) return;
+    gameModal.classList.remove('active');
+    gameModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (gameBtn) setTimeout(() => gameBtn.classList.add('visible'), 400);
+}
+
+tfButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        handleAnswer(btn.dataset.answer === 'true');
+    });
+});
+
+if (gameBtn) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400 && !gameModal.classList.contains('active')) {
+            gameBtn.classList.add('visible');
+        } else {
+            gameBtn.classList.remove('visible');
+        }
+    }, { passive: true });
+    gameBtn.addEventListener('click', openGame);
+}
+if (gameClose) gameClose.addEventListener('click', closeGame);
+if (tfRestart) tfRestart.addEventListener('click', startGame);
+if (gameModal) {
+    gameModal.addEventListener('click', (e) => { if (e.target === gameModal) closeGame(); });
+}
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && gameModal && gameModal.classList.contains('active')) closeGame();
+});
+
 /* ===== ФОРМА ===== */
 const form = document.getElementById('contactForm');
 const statusEl = document.getElementById('formStatus');
 const submitBtn = document.getElementById('submitBtn');
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/myejdjgk';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/ВАШ_ID';
 
 const fields = {
     name: document.getElementById('name'),
