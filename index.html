@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="styles/style.css">
 </head>
 
 <body>
@@ -17,7 +17,7 @@
 <!-- ===== ВСТУПИТЕЛЬНАЯ ЗАСТАВКА ===== -->
 <div class="intro" id="intro">
     <video class="intro__video" id="introVideo" autoplay muted playsinline preload="auto">
-        <source src="images/intro.mp4" type="video/mp4">
+        <source src="assets/intro.mp4" type="video/mp4">
     </video>
     <div class="intro__brand">
         <div class="intro__monogram"><span>P</span><span>J</span></div>
@@ -54,9 +54,13 @@
             <span class="logo__mark">PJ</span>
             <span class="logo__text">ПАТРИК <span>ДЖЕЙН</span></span>
         </a>
-        <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
-            <span></span><span></span><span></span>
+
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+            <span></span>
+            <span></span>
+            <span></span>
         </button>
+
         <nav class="nav" id="nav">
             <a href="#home" class="nav__link active">Главная</a>
             <a href="#bio" class="nav__link">Биография</a>
@@ -76,7 +80,7 @@
             <span class="hero__corner hero__corner--tr"></span>
             <span class="hero__corner hero__corner--bl"></span>
             <span class="hero__corner hero__corner--br"></span>
-            <img src="images/portrait.jpg"
+            <img src="assets/portrait.jpg"
                  alt="Патрик Джейн — Саймон Бейкер в роли персонажа сериала «Менталист»"
                  onerror="this.classList.add('is-missing')">
             <div class="hero__plaque">
@@ -324,27 +328,27 @@
 
         <div class="gallery">
             <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 1">
-                <img src="images/gallery-1.jpg" alt="Кадр из сериала «Менталист» — Патрик Джейн" loading="lazy" onerror="this.classList.add('is-missing')">
+                <img src="assets/gallery-1.jpg" alt="Кадр из сериала «Менталист» — Патрик Джейн" loading="lazy" onerror="this.classList.add('is-missing')">
                 <span class="gallery__info"><em>01</em><b>Патрик Джейн</b></span>
             </button>
             <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 2">
-                <img src="images/gallery-2.jpg" alt="Саймон Бейкер в роли Патрика Джейна" loading="lazy" onerror="this.classList.add('is-missing')">
+                <img src="assets/gallery-2.jpg" alt="Саймон Бейкер в роли Патрика Джейна" loading="lazy" onerror="this.classList.add('is-missing')">
                 <span class="gallery__info"><em>02</em><b>Саймон Бейкер</b></span>
             </button>
             <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 3">
-                <img src="images/gallery-3.jpg" alt="Патрик Джейн на месте расследования" loading="lazy" onerror="this.classList.add('is-missing')">
+                <img src="assets/gallery-3.jpg" alt="Патрик Джейн на месте расследования" loading="lazy" onerror="this.classList.add('is-missing')">
                 <span class="gallery__info"><em>03</em><b>На месте</b></span>
             </button>
             <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 4">
-                <img src="images/gallery-4.jpg" alt="Команда CBI и Патрик Джейн" loading="lazy" onerror="this.classList.add('is-missing')">
+                <img src="assets/gallery-4.jpg" alt="Команда CBI и Патрик Джейн" loading="lazy" onerror="this.classList.add('is-missing')">
                 <span class="gallery__info"><em>04</em><b>Команда CBI</b></span>
             </button>
             <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 5">
-                <img src="images/gallery-5.jpg" alt="Патрик Джейн с чашкой чая" loading="lazy" onerror="this.classList.add('is-missing')">
+                <img src="assets/gallery-5.jpg" alt="Патрик Джейн с чашкой чая" loading="lazy" onerror="this.classList.add('is-missing')">
                 <span class="gallery__info"><em>05</em><b>Чашка чая</b></span>
             </button>
             <button class="gallery__item reveal" type="button" aria-label="Открыть изображение 6">
-                <img src="images/gallery-6.jpg" alt="Финальные кадры сериала «Менталист»" loading="lazy" onerror="this.classList.add('is-missing')">
+                <img src="assets/gallery-6.jpg" alt="Финальные кадры сериала «Менталист»" loading="lazy" onerror="this.classList.add('is-missing')">
                 <span class="gallery__info"><em>06</em><b>Финал</b></span>
             </button>
         </div>
@@ -401,7 +405,6 @@
         </div>
     </div>
 </div>
-
 </main>
 
 <!-- ===== FOOTER ===== -->
@@ -412,6 +415,15 @@
             <span>ПАТРИК ДЖЕЙН — THE MENTALIST</span>
         </div>
         <span class="footer__copy">Фан-сайт · Учебный проект · 2026</span>
+    </div>
+
+    <div class="container footer__sources">
+        <span class="footer__sources-label">Источники:</span>
+        <a href="https://mentalist.fandom.com/wiki/Patrick_Jane" target="_blank" rel="noopener noreferrer">The Mentalist Wiki — Patrick Jane</a>
+        <span class="footer__sep">·</span>
+        <a href="https://www.imdb.com/title/tt1196946/" target="_blank" rel="noopener noreferrer">IMDb — The Mentalist</a>
+        <span class="footer__sep">·</span>
+        <a href="https://www.cbs.com/shows/the_mentalist/" target="_blank" rel="noopener noreferrer">CBS — The Mentalist</a>
     </div>
 </footer>
 
@@ -431,6 +443,6 @@
     </svg>
 </button>
 
-<script src="script.js"></script>
+<script src="scripts/script.js"></script>
 </body>
 </html>
