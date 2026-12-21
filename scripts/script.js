@@ -143,13 +143,18 @@ if (burger && nav) {
 
     burger.addEventListener('click', toggleNav);
     backdrop.addEventListener('click', closeNav);
+    const logo = header && header.querySelector('.logo');
+    if (logo) logo.addEventListener('click', closeNav);
 
     nav.querySelectorAll('.nav__link').forEach(link => {
         link.addEventListener('click', closeNav);
     });
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav.classList.contains('is-open')) closeNav();
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+            closeNav();
+            burger.focus();
+        }
     });
 
     window.addEventListener('resize', () => {

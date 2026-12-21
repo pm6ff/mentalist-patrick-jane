@@ -270,7 +270,9 @@ button { font: inherit; cursor: pointer; }
 /* ===== HEADER ===== */
 .header {
     position: fixed;
-    inset: 0 0 auto 0;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 50;
     background: rgba(14,16,20,.95);
     border-bottom: 1px solid var(--line);
@@ -1417,54 +1419,52 @@ img.is-missing {
 
 /* Планшет вертикально / крупный телефон (600–768) */
 @media (max-width: 768px) {
-    .burger { display: flex; }
+    /* Шапка и все её кнопки должны оставаться над подложкой. */
+    .header { z-index: 80; }
+    .scroll-progress { z-index: 81; pointer-events: none; }
+    .burger { display: flex; flex-shrink: 0; }
 
-    /* Мобильное меню */
     .nav {
-        position: fixed;
-        top: 0;
+        position: absolute;
+        top: calc(100% + 8px);
         right: 0;
-        left: auto;
-        width: min(320px, 82vw);
-        height: 100vh;
-        height: 100dvh;
-        margin: 0;
+        width: min(100%, 360px);
+        max-height: calc(100vh - 92px);
+        max-height: calc(100dvh - 92px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
         flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 6px;
-        padding: 90px 32px 32px;
-        background: rgba(14,16,20,.98);
-        border-left: 1px solid var(--line-strong);
-        box-shadow: -30px 0 80px rgba(0,0,0,.6);
-        transform: translateX(100%);
+        align-items: stretch;
+        gap: 0;
+        padding: 6px 20px;
+        border: 1px solid var(--line-strong);
+        border-radius: 16px;
+        background: #101318;
+        box-shadow: 0 16px 40px rgba(0,0,0,.45);
+        transform: translateY(-8px);
         opacity: 0;
         visibility: hidden;
-        transition: transform .45s var(--ease),
-                    opacity .35s ease,
-                    visibility 0s linear .45s;
-        z-index: 80;
-        overflow-y: auto;
-        max-height: none;
         pointer-events: none;
+        transition: transform .2s var(--ease), opacity .2s ease, visibility 0s .2s;
     }
 
     .nav.is-open {
-        transform: translateX(0);
+        transform: none;
         opacity: 1;
         visibility: visible;
-        transition: transform .45s var(--ease),
-                    opacity .35s ease,
-                    visibility 0s linear 0s;
         pointer-events: auto;
+        transition-delay: 0s;
     }
 
     .nav__link {
-        width: 100%;
-        padding: 14px 0;
+        flex: none;
+        display: flex;
+        align-items: center;
+        min-height: 52px;
+        padding: 12px 0;
         font-size: 13px;
         letter-spacing: 2.4px;
-        border-bottom: 1px solid rgba(241,233,218,.06);
+        border-bottom: 1px solid rgba(241,233,218,.08);
     }
     .nav__link:last-child { border-bottom: 0; }
 
@@ -1486,7 +1486,10 @@ img.is-missing {
     /* Подложка */
     .nav-backdrop {
         position: fixed;
-        inset: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
         background: rgba(0,0,0,.55);
         opacity: 0;
         visibility: hidden;
