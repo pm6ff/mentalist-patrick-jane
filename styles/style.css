@@ -276,7 +276,7 @@ button { font: inherit; cursor: pointer; }
     border-bottom: 1px solid var(--line);
     transition: background .35s, box-shadow .35s;
 }
-.header.scrolled { background: rgba(14,16,20,.98); box-shadow: 0 12px 34px rgba(0,0,0,.55); }
+.header.scrolled { background: rgba(10,12,16,.98); box-shadow: 0 12px 34px rgba(0,0,0,.55); }
 .header__inner {
     display: flex;
     align-items: center;
@@ -286,13 +286,6 @@ button { font: inherit; cursor: pointer; }
     transition: padding .35s;
 }
 .header.scrolled .header__inner { padding: 12px 0; }
-
-@media (min-width: 769px) {
-    .header {
-        background: rgba(20,23,28,.65);
-        backdrop-filter: blur(20px) saturate(150%);
-    }
-}
 
 .logo {
     display: inline-flex;
