@@ -312,6 +312,7 @@ button { font: inherit; cursor: pointer; }
 .logo:hover .logo__text { letter-spacing: 3.4px; }
 .logo__text span { color: var(--gold); font-style: italic; }
 
+/* десктопная навигация в шапке */
 .nav { display: flex; gap: 26px; align-items: center; }
 .nav__link {
     position: relative;
@@ -348,7 +349,7 @@ button { font: inherit; cursor: pointer; }
     border: 1px solid var(--line-strong);
     border-radius: 10px;
     cursor: pointer;
-    z-index: 60;
+    z-index: 70;
     transition: border-color .3s ease, background .3s ease;
 }
 .burger span {
@@ -1418,6 +1419,7 @@ img.is-missing {
 @media (max-width: 768px) {
     .burger { display: flex; }
 
+    /* Мобильное меню */
     .nav {
         position: fixed;
         top: 0;
@@ -1437,8 +1439,11 @@ img.is-missing {
         box-shadow: -30px 0 80px rgba(0,0,0,.6);
         transform: translateX(100%);
         opacity: 0;
-        transition: transform .45s var(--ease), opacity .35s ease;
-        z-index: 55;
+        visibility: hidden;
+        transition: transform .45s var(--ease),
+                    opacity .35s ease,
+                    visibility 0s linear .45s;
+        z-index: 80;
         overflow-y: auto;
         max-height: none;
         pointer-events: none;
@@ -1447,6 +1452,10 @@ img.is-missing {
     .nav.is-open {
         transform: translateX(0);
         opacity: 1;
+        visibility: visible;
+        transition: transform .45s var(--ease),
+                    opacity .35s ease,
+                    visibility 0s linear 0s;
         pointer-events: auto;
     }
 
@@ -1474,17 +1483,23 @@ img.is-missing {
         padding: 12px 0;
     }
 
+    /* Подложка */
     .nav-backdrop {
         position: fixed;
         inset: 0;
         background: rgba(0,0,0,.55);
         opacity: 0;
-        transition: opacity .35s ease;
-        z-index: 52;
+        visibility: hidden;
+        transition: opacity .35s ease,
+                    visibility 0s linear .35s;
+        z-index: 75;
         pointer-events: none;
     }
     .nav-backdrop.is-open {
         opacity: 1;
+        visibility: visible;
+        transition: opacity .35s ease,
+                    visibility 0s linear 0s;
         pointer-events: auto;
     }
 
