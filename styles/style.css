@@ -1444,26 +1444,17 @@ img.is-missing {
         box-shadow: -30px 0 80px rgba(0,0,0,.6);
         transform: translateX(100%);
         opacity: 0;
-        visibility: hidden;
-        transition: transform .5s var(--ease),
-                    opacity .4s ease,
-                    visibility 0s linear .5s;
+        transition: transform .45s var(--ease), opacity .35s ease;
         z-index: 55;
         overflow-y: auto;
         max-height: none;
-        -webkit-backface-visibility: hidden;
-        backface-visibility: hidden;
-        will-change: transform;
+        will-change: transform, opacity;
         pointer-events: none;
     }
 
     .nav.is-open {
         transform: translateX(0);
         opacity: 1;
-        visibility: visible;
-        transition: transform .5s var(--ease),
-                    opacity .4s ease,
-                    visibility 0s linear 0s;
         pointer-events: auto;
     }
 
@@ -1496,17 +1487,12 @@ img.is-missing {
         inset: 0;
         background: rgba(0,0,0,.55);
         opacity: 0;
-        visibility: hidden;
-        transition: opacity .4s ease,
-                    visibility 0s linear .4s;
+        transition: opacity .35s ease;
         z-index: 52;
         pointer-events: none;
     }
     .nav-backdrop.is-open {
         opacity: 1;
-        visibility: visible;
-        transition: opacity .4s ease,
-                    visibility 0s linear 0s;
         pointer-events: auto;
     }
 
