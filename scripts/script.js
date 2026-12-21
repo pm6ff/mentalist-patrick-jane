@@ -12,7 +12,6 @@ function closeIntro() {
     if (introClosed || !intro) return;
     introClosed = true;
     intro.classList.add('closing');
-    document.body.classList.add('loaded');
     setTimeout(() => {
         intro.classList.add('hidden');
         setTimeout(() => intro.remove(), 900);
@@ -42,8 +41,6 @@ if (intro) {
     document.addEventListener('keydown', (e) => {
         if (!introClosed && (e.key === 'Escape' || e.key === 'Enter')) closeIntro();
     });
-} else {
-    document.body.classList.add('loaded');
 }
 
 /* ===== ПАСХАЛКА «REDJOHN» ===== */
@@ -176,39 +173,35 @@ if (parallaxEls.length
     }, { passive: true });
 }
 
-/* ===== REVEAL ===== */
-const revealEls = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                io.unobserve(entry.target);
-            }
+/* ===== АНИМАЦИИ ПРИ ПОЯВЛЕНИИ НА ЭКРАНЕ ===== */
+function observeOnce(elements, threshold, onEnter, onFallback = onEnter) {
+    if (!elements.length) return;
+    if (!('IntersectionObserver' in window)) {
+        elements.forEach(onFallback);
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            onEnter(target);
+            observer.unobserve(target);
         });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => io.observe(el));
-} else {
-    revealEls.forEach(el => el.classList.add('visible'));
+    }, { threshold });
+
+    elements.forEach(element => observer.observe(element));
 }
+
+observeOnce(document.querySelectorAll('.reveal'), 0.12, element => {
+    element.classList.add('visible');
+});
 
 /* ===== ПОЯВЛЕНИЕ ЗАМЕТОК НА ПОЛЯХ ===== */
 const annotationHosts = document.querySelectorAll('#personality, #gallery, .card--quote');
-if ('IntersectionObserver' in window) {
-    const aIO = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.querySelectorAll('.annotation').forEach(a => {
-                    a.classList.add('annotation--on');
-                });
-                aIO.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.15 });
-    annotationHosts.forEach(el => aIO.observe(el));
-} else {
-    document.querySelectorAll('.annotation').forEach(a => a.classList.add('annotation--on'));
-}
+const showAnnotation = annotation => annotation.classList.add('annotation--on');
+observeOnce(annotationHosts, 0.15, host => {
+    host.querySelectorAll('.annotation').forEach(showAnnotation);
+});
 
 /* ===== ЧЕРНИЛЬНЫЙ БЛИК НА ПАНЕЛЯХ ===== */
 if (window.matchMedia('(pointer: fine)').matches) {
@@ -223,18 +216,8 @@ if (window.matchMedia('(pointer: fine)').matches) {
 
 /* ===== TIMELINE DRAW ===== */
 const timeline = document.querySelector('[data-timeline]');
-if (timeline && 'IntersectionObserver' in window) {
-    const tIO = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                timeline.classList.add('is-drawn');
-                tIO.unobserve(timeline);
-            }
-        });
-    }, { threshold: 0.25 });
-    tIO.observe(timeline);
-} else if (timeline) {
-    timeline.classList.add('is-drawn');
+if (timeline) {
+    observeOnce([timeline], 0.25, element => element.classList.add('is-drawn'));
 }
 
 /* ===== СЧЁТЧИКИ ===== */
@@ -249,37 +232,22 @@ function animateCount(el, target, duration = 1500) {
     requestAnimationFrame(step);
 }
 const counters = document.querySelectorAll('[data-count]');
-if (counters.length && 'IntersectionObserver' in window) {
-    const cIO = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCount(entry.target, parseInt(entry.target.dataset.count, 10) || 0);
-                cIO.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-    counters.forEach(el => cIO.observe(el));
-} else {
-    counters.forEach(el => el.textContent = el.dataset.count || '0');
-}
+observeOnce(
+    counters,
+    0.5,
+    element => animateCount(element, parseInt(element.dataset.count, 10) || 0),
+    element => { element.textContent = element.dataset.count || '0'; },
+);
 
 /* ===== SKILLS ===== */
 const skillsPanel = document.getElementById('skillsPanel');
-if (skillsPanel && 'IntersectionObserver' in window) {
-    const sIO = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.querySelectorAll('.skill__fill').forEach(bar => {
-                    bar.style.width = bar.dataset.width || '0%';
-                });
-                sIO.unobserve(entry.target);
-            }
+if (skillsPanel) {
+    observeOnce([skillsPanel], 0.3, panel => {
+        panel.querySelectorAll('.skill').forEach(skill => {
+            const bar = skill.querySelector('.skill__fill');
+            const counter = skill.querySelector('[data-count]');
+            if (bar) bar.style.width = `${counter?.dataset.count || '0'}%`;
         });
-    }, { threshold: 0.3 });
-    sIO.observe(skillsPanel);
-} else if (skillsPanel) {
-    skillsPanel.querySelectorAll('.skill__fill').forEach(bar => {
-        bar.style.width = bar.dataset.width || '0%';
     });
 }
 
@@ -442,7 +410,7 @@ if (form) {
                 } else {
                     if (statusEl) statusEl.textContent = 'Не удалось отправить сообщение. Попробуйте позже.';
                 }
-            } catch (error) {
+            } catch {
                 if (statusEl) statusEl.textContent = 'Ошибка сети. Проверьте подключение и попробуйте снова.';
             } finally {
                 submitBtn.disabled = false;

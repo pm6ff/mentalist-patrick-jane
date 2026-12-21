@@ -1468,13 +1468,7 @@ img.is-missing {
     }
     .nav__link:last-child { border-bottom: 0; }
 
-    .nav__link::after {
-        display: block;
-        bottom: 8px;
-        width: 0;
-    }
-    .nav__link:hover::after,
-    .nav__link.active::after { width: 100%; }
+    .nav__link::after { bottom: 8px; }
 
     .header__inner {
         flex-wrap: nowrap;
