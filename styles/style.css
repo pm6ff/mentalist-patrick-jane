@@ -1397,7 +1397,6 @@ img.is-missing {
     .container { width: min(1060px, 92%); }
 }
 
-/* Планшет горизонтально / небольшой ноутбук (768–1024) */
 @media (max-width: 960px) {
     .hero { padding-top: 112px; }
     .hero__grid { grid-template-columns: 1fr; padding-bottom: 50px; }
@@ -1418,10 +1417,8 @@ img.is-missing {
 
 /* Планшет вертикально / крупный телефон (600–768) */
 @media (max-width: 768px) {
-    /* Бургер виден */
     .burger { display: flex; }
 
-    /* Навигация — выезжающая панель */
     .nav {
         position: fixed;
         top: 0;
@@ -1434,22 +1431,31 @@ img.is-missing {
         gap: 6px;
         padding: 90px 32px 32px;
         background: rgba(14,16,20,.98);
-        backdrop-filter: blur(20px) saturate(150%);
         border-left: 1px solid var(--line-strong);
         box-shadow: -30px 0 80px rgba(0,0,0,.6);
         transform: translateX(100%);
         opacity: 0;
         visibility: hidden;
-        transition: transform .5s var(--ease), opacity .4s ease, visibility .4s ease;
+        transition: transform .5s var(--ease),
+                    opacity .4s ease,
+                    visibility 0s linear .5s;
         z-index: 55;
         overflow-y: auto;
         max-height: none;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        will-change: transform;
+        pointer-events: none;
     }
 
     .nav.is-open {
         transform: translateX(0);
         opacity: 1;
         visibility: visible;
+        transition: transform .5s var(--ease),
+                    opacity .4s ease,
+                    visibility 0s linear 0s;
+        pointer-events: auto;
     }
 
     .nav__link {
@@ -1476,23 +1482,25 @@ img.is-missing {
         padding: 12px 0;
     }
 
-    /* Затемняющая подложка под меню */
     .nav-backdrop {
         position: fixed;
         inset: 0;
         background: rgba(0,0,0,.55);
-        backdrop-filter: blur(3px);
         opacity: 0;
         visibility: hidden;
-        transition: opacity .4s ease, visibility .4s ease;
+        transition: opacity .4s ease,
+                    visibility 0s linear .4s;
         z-index: 52;
+        pointer-events: none;
     }
     .nav-backdrop.is-open {
         opacity: 1;
         visibility: visible;
+        transition: opacity .4s ease,
+                    visibility 0s linear 0s;
+        pointer-events: auto;
     }
 
-    /* Блокировка скролла при открытом меню */
     body.nav-locked {
         overflow: hidden;
     }
