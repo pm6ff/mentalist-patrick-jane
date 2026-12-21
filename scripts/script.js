@@ -110,6 +110,53 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
+/* ===== БУРГЕР-МЕНЮ ===== */
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+
+if (burger && nav) {
+    const backdrop = document.createElement('div');
+    backdrop.className = 'nav-backdrop';
+    document.body.appendChild(backdrop);
+
+    const openNav = () => {
+        burger.classList.add('is-open');
+        nav.classList.add('is-open');
+        backdrop.classList.add('is-open');
+        burger.setAttribute('aria-expanded', 'true');
+        burger.setAttribute('aria-label', 'Закрыть меню');
+        document.body.classList.add('nav-locked');
+    };
+
+    const closeNav = () => {
+        burger.classList.remove('is-open');
+        nav.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Открыть меню');
+        document.body.classList.remove('nav-locked');
+    };
+
+    const toggleNav = () => {
+        nav.classList.contains('is-open') ? closeNav() : openNav();
+    };
+
+    burger.addEventListener('click', toggleNav);
+    backdrop.addEventListener('click', closeNav);
+
+    nav.querySelectorAll('.nav__link').forEach(link => {
+        link.addEventListener('click', closeNav);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) closeNav();
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && nav.classList.contains('is-open')) closeNav();
+    });
+}
+
 /* ===== ПАРАЛЛАКС ===== */
 const parallaxEls = document.querySelectorAll('[data-parallax]');
 if (parallaxEls.length
