@@ -1,13 +1,4 @@
-Scope: This license applies only to the original source code of the
-"Patrick Jane — человек без правил" project for which the copyright
-holder has licensing rights. Third-party images, photographs, video,
-characters, names, trademarks, and other third-party materials are
-excluded from this license and remain subject to their respective
-rights and licenses.
-
-MIT License
-
-Copyright (c) 2026 Кальченко Д. Е.
+Copyright (c) 2026 pm6ff.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
