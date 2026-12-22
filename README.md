@@ -56,3 +56,4 @@
 │   └── gallery-1.jpg … gallery-6.jpg
 └── README.md
 └── FUTURE.md
+└── LICENSE.txt
