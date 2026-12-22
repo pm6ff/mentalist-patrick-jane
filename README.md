@@ -55,3 +55,4 @@
 │   ├── portrait.jpg        # портрет в hero-секции
 │   └── gallery-1.jpg … gallery-6.jpg
 └── README.md
+└── FUTURE.md
